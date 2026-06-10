@@ -5,7 +5,7 @@
 > signed payloads, automatic retries, and a dead-letter path for failures.
 
 Hookline sits in the middle of every "Stripe sent your server a `payment.succeeded`
-event" interaction — the part that handles signing, retries, failure isolation, and
+event" interaction - the part that handles signing, retries, failure isolation, and
 delivery bookkeeping. An upstream application `POST`s an event; Hookline takes
 responsibility for delivering it reliably to one or more pre-registered HTTP endpoints.
 
@@ -67,6 +67,3 @@ packages/
   db/          Drizzle schema, inferred types, migrations (single source of truth for the data model)
   dashboard/   Next.js read-only observability UI (OpenNext on Workers)
 ```
-
-> This wiki documents the codebase as it stands. The authoritative design narrative lives
-> in `HOOKLINE.md`; per-package `CLAUDE.md` files hold the build-time conventions.
