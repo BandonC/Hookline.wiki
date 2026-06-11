@@ -70,9 +70,12 @@ When the breaker and rate-limit and tenant gates are all in play, each due event
 circuit breaker  →  due + owned  →  rate limit  →  tenant slot  →  deliver()
 ```
 
-A defer at any gate sets `events.last_defer_reason`, leaves `status` / `attempt_count` /
-`next_attempt_at` untouched, writes **no** `delivery_attempts` row, and re-arms the alarm to
-the relevant retry time.
+A defer at any gate sets `events.last_defer_reason`, leaves `status` / `attempt_count`
+untouched, writes **no** `delivery_attempts` row, and re-arms the alarm to the relevant
+retry time. It also pushes `next_attempt_at` forward to that same re-arm time — so the
+reconciliation cron (which treats a past-due `pending` event as a lost poke) doesn't keep
+re-poking an already-armed DO every run, which would otherwise drag the alarm back to the
+past and re-evaluate the breaker on each cron tick instead of once per open window.
 
 ---
 
