@@ -58,12 +58,3 @@ event as an at-least-once backstop.
 | Package management | npm workspaces |
 
 TypeScript end-to-end, Cloudflare-native, no Workers Paid plan required.
-
-## Repository layout
-
-```
-packages/
-  api/         Cloudflare Worker: Hono ingestion API, reconciliation cron, Durable Objects
-  db/          Drizzle schema, inferred types, migrations (single source of truth for the data model)
-  dashboard/   Next.js read-only observability UI (OpenNext on Workers)
-```
